@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
@@ -68,3 +69,29 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+=======
+# SEEANDBUY
+E-COMMERCE WEBSITE FOR MULTI CATEGORY &amp; AFFORDABLE PRODUCTS. 
+<br>
+MEMBERS:
+<br>
+1.DRISHTI PRAMOD MORE
+<br>
+2.BISHNUPRIYA PRASANNA MOHAPATRA
+<br>
+3.SAKSHI NAGARAJ PALANKAR
+<br>
+TECH USED:
+<br>
+FRONTEND:
+<br>
+1.HTML
+<br>
+2.CSS
+<br>
+3.JS
+<br>
+BACKEND: JAVA
+<br>
+DATABASE:MySQL
+>>>>>>> b905d791d3fa0f000aa0245a46cfc6c8997d053b
