@@ -370,7 +370,7 @@ const ElectronicsPage = () => {
     return (
         <div>
             <Header />
-            <section id="exheader">
+            {/* <section id="exheader">
                 <div className="w3-sidebar w3-bar-block" style={{display: 'none', zIndex: 5}} id="mySidebar">
                     <button className="w3-bar-item w3-button" style={{border: 'none'}} onClick={() => {}}>x</button>
                     <h2 style={{color: 'rgb(24, 15, 5)'}}>CATAGORIES</h2>
@@ -412,7 +412,7 @@ const ElectronicsPage = () => {
                         <li><Link to="#">ABOUT</Link></li>
                     </ul>
                 </div>
-            </section>
+            </section> */}
 
             <section id="hero" style={{ marginBottom: '1px' }}>
                 <div className="header-slider">
@@ -478,14 +478,14 @@ const ElectronicsPage = () => {
                     <img src="/products/Electronics/Untitled design.png" className="img" alt="" />
                 </div>
                 <div className="banner-prod">
-                    <img src="/products/Electronics/Samsung/1.png" alt="" />
-                    <img src="/products/Electronics/Samsung/2.png" alt="" />
-                    <img src="/products/Electronics/Samsung/3.png" alt="" />
-                    <img src="/products/Electronics/Samsung/4.png" alt="" />
-                    <img src="/products/Electronics/Samsung/5.png" alt="" />
-                    <img src="/products/Electronics/Samsung/6.png" alt="" />
-                    <img src="/products/Electronics/Samsung/7.png" alt="" />
-                    <img src="/products/Electronics/Samsung/8.png" alt="" />
+                    <img src="/products/Electronics/Samsung/1.png"className="img" alt="" />
+                    <img src="/products/Electronics/Samsung/2.png"className="img" alt="" />
+                    <img src="/products/Electronics/Samsung/3.png"className="img" alt="" />
+                    <img src="/products/Electronics/Samsung/4.png"className="img" alt="" />
+                    <img src="/products/Electronics/Samsung/5.png"className="img" alt="" />
+                    <img src="/products/Electronics/Samsung/6.png"className="img" alt="" />
+                    <img src="/products/Electronics/Samsung/7.png"className="img"alt="" />
+                    <img src="/products/Electronics/Samsung/8.png"className="img" alt="" />
                 </div>
             </section>
             

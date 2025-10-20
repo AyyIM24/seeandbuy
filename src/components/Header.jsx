@@ -6,7 +6,6 @@ import { faShoppingCart, faSearch, faUserCircle, faUser, faSignOutAlt, faClipboa
 const Header = ({ user, onLogout, onSearch }) => {
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
-    // State for the search input value
     const [searchQuery, setSearchQuery] = useState(''); 
     const isAdmin = user?.username === 'admin';
 
@@ -23,21 +22,15 @@ const Header = ({ user, onLogout, onSearch }) => {
         setIsProfileDropdownOpen(false);
     };
     
-    // --- NEW: Search Handler connected to React State and onSearch Prop ---
     const handleSearchSubmit = (e) => {
         e.preventDefault();
-        // 1. Call the function passed from HomePage (which handles navigation)
         if (onSearch && searchQuery.trim() !== '') {
             onSearch(searchQuery);
         }
-        // 2. Clear the local input state
         setSearchQuery(''); 
     };
-    // --- END NEW ---
 
     const filterFunction = (event) => {
-        // Keeping this local filter function for the 'All' dropdown, 
-        // but the main search uses handleSearchSubmit.
         var input, filter, div, a, i, txtValue;
         input = event.target;
         filter = input.value.toUpperCase();
@@ -54,7 +47,8 @@ const Header = ({ user, onLogout, onSearch }) => {
     };
 
     return (
-        <>
+        // This wrapping div makes the entire header component sticky
+        <div style={{ position: 'sticky', top: 0, zIndex: 1001, backgroundColor: 'white' }}>
             <section id="header">
                 <Link to="/"><img src="/images/Extras/LOGO FINAL.png" className="logo" alt="E-Commerce Store Logo" /></Link>
                 <div className="dropdown">
@@ -76,7 +70,6 @@ const Header = ({ user, onLogout, onSearch }) => {
                     </div>
                 </div>
                 <div className="topnav">
-                    {/* --- MAIN SEARCH BAR - CONNECTED TO HOMEPAGE LOGIC --- */}
                     <div className="search-container">
                         <form onSubmit={handleSearchSubmit}>
                             <input 
@@ -91,7 +84,6 @@ const Header = ({ user, onLogout, onSearch }) => {
                             </button>
                         </form>
                     </div>
-                    {/* --- END MAIN SEARCH BAR --- */}
                 </div>
                 <div>
                     <ul id="navbar">
@@ -150,7 +142,7 @@ const Header = ({ user, onLogout, onSearch }) => {
                     </ul>
                 </div>
             </section>
-        </>
+        </div>
     );
 };
 
