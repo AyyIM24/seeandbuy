@@ -89,7 +89,7 @@ const ContactPage = () => {
             <div className="info">
                 <div className="info-text">
                     <h5>Get in Touch</h5>
-                    <h1 style={{color:'black'}}>Visit one of our agency locations or Contact us Now</h1>
+                    <h1 style={{color:'darkblack'}}>Visit one of our agency locations or Contact us Now</h1>
                     <h3>Head Office</h3>
                     <p>83-b/54/Kavery Adhyapak Vinoba bhave Nagar Kurla(W) Mumbai-70</p>
                     <h3>Phone:</h3> +91 9320153664 <br />+91 7738993187

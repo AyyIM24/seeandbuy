@@ -338,7 +338,7 @@ const StationeryPage = ({ onAddToCart, user, onLogout }) => {
         { id: 22, image: "/products/Stationery/Doms/p18.webp", brand: "Doms", name: "Doms Smart Kit|Combination of 12 Stationery Items", price: "₹400", stars: 5 },
         { id: 23, image: "/products/Stationery/Hauser/h2.webp", brand: "Hauser", name: "Doms Smart Kit|Combination of 12 Stationery Items", price: "₹400", stars: 5 },
         { id: 24, image: "/products/Stationery/Faber-Castell/2.webp", brand: "Faber-Castell", name: "Doms Smart Kit|Combination of 12 Stationery Items", price: "₹400", stars: 5 },
-        { id: 25, image: "/products/Stationery/Hauser/h3.webp", brand: "Hauser", name: "Hauser Germany XO 0.7mm Ball Pen Box Pack | Sleek Body & Minimalistic Design", price: "₹100", stars: 3 },
+        { id: 25, image: "/products/Stationery/Hauser/h3.webp", brand: "Hauser", name: "Hauser Germany XO 0.7mm Ball Pen Box Pack | Sleek Body & Minimalistic Design", price: "₹120", stars: 3 },
         { id: 26, image: "/products/Stationery/Apsara/2.webp", brand: "Apsara", name: "Doms Smart Kit|Combination of 12 Stationery Items", price: "₹400", stars: 5 },
         { id: 27, image: "/products/Stationery/Apsara/p5.webp", brand: "Apsara", name: "Doms Smart Kit|Combination of 12 Stationery Items", price: "₹400", stars: 5 },
         { id: 28, image: "/products/Stationery/Hauser/h4.webp", brand: "Hauser", name: "Hauser Mathematical Drawing Instrument Box Pack | Silver Matt Finish Instruments", price: "₹200", stars: 4 },

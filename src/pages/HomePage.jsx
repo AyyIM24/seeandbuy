@@ -143,7 +143,7 @@ const HomePage = ({ onAddToCart, user, onLogout, products }) => {
             {/* Inject the search handler into the Header component */}
             <Header user={user} onLogout={onLogout} onSearch={handleProductSearch} />
 
-            <section id="hero" >
+            <section id="hero">
                 <div className="header-slider">
                     <a href="#" className="control_prev" onClick={prevHeroSlide}>&#10094;</a>
                     <a href="#" className="control_next" onClick={nextHeroSlide}>&#10095;</a>

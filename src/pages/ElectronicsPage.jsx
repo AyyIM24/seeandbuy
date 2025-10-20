@@ -519,7 +519,7 @@ const ElectronicsPage = () => {
                 maxWidth: '100%',
                 marginLeft: '40px',
                 marginRight: '40px',
-                borderRadius: '100px'
+                borderRadius: '101px'
             }}>
             </section>
             

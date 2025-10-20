@@ -2483,7 +2483,7 @@ footer .follow i{
   flex: 1;
 }
 
-/*
+
 #about-us {
     background-color: #f4f4f4;
     border: 1px solid #ccc;
@@ -2508,7 +2508,7 @@ footer .follow i{
 
 #about-us div {
     max-width: 50%;
-} */
+} 
 
 @media (max-width: 768px) {
     #about-us {
