@@ -11,7 +11,12 @@ MEMBERS:
 <br>
 4.AYYAN IQBAL MUQADAM
 <br>
-
+![Java](https://img.shields.io/badge/Java-17-DB0000?style=for-the-badge&logo=java&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![MySQL](https://img.shields.io/badge/MySQL-8.x-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Auth-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 C\&B E-Commerce is a complete, full-stack web application designed to provide a modern, secure, and feature-rich online shopping experience.
 
 This platform provides a seamless, end-to-end user journey, from user registration and product browsing to a secure, multi-step checkout. The application features custom-tailored dashboards for both **Customers** and **Administrators**, managed by a secure, role-based REST API.
