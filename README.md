@@ -1,5 +1,17 @@
 
 # C\&B E-Commerce: Full-Stack Shopping Platform
+
+<p align="center">
+  <img src="https://github.com/AyyIM24/seeandbuy/blob/main/assets/LOGO%20FINAL.png" alt="C&B E-Commerce Logo" width="200"/>
+</p>
+
+![Java](https://img.shields.io/badge/Java-17-DB0000?style=for-the-badge&logo=java&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![MySQL](https://img.shields.io/badge/MySQL-8.x-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Auth-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+
 <br>
 MEMBERS:
 <br>
@@ -11,19 +23,7 @@ MEMBERS:
 <br>
 4.AYYAN IQBAL MUQADAM
 <br>
-
-<p align="center">
-  <img src="httpsYour_Path_To_The_Logo.png" alt="C&B E-Commerce Logo" width="200"/>
-</p>
-
-![Java](https://img.shields.io/badge/Java-17-DB0000?style=for-the-badge&logo=java&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
-![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![MySQL](https://img.shields.io/badge/MySQL-8.x-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-Auth-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-
-
+<br>
 This platform provides a seamless, end-to-end user journey, from user registration and product browsing to a secure, multi-step checkout. The application features custom-tailored dashboards for both **Customers** and **Administrators**, managed by a secure, role-based REST API.
 
 🚀 Core Features
