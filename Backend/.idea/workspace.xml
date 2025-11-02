@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="5f9d1fdf-b0cf-406b-bd23-03ecf6c827b3" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/c-and-b-platform/src/main/java/com/cb/ecommerce/c_and_b_platform/model/Product.java" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="34CNKx5dKOIidhT7a3KQrZZdXFK" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.CAndBPlatformApplication.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AddressControllerIntegrationTest.addAddress_WhenUserAuthenticated_ShouldCreateAndReturnAddressDTO.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AddressControllerIntegrationTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AdminControllerIntegrationTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.AdminControllerIntegrationTest.getAllUsers_WhenUnauthenticated_ShouldReturnUnauthorized.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.BrandAdminControllerIntegrationTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CAndBPlatformApplicationTests.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CartControllerIntegrationTest.addProductToCart_WhenUserAuthenticated_ShouldAddItem.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CartControllerIntegrationTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CartControllerIntegrationTest.getUserCart_WhenUserAuthenticatedAndCartIsEmpty_ShouldReturnEmptyCart.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CartControllerIntegrationTest.getUserCart_WhenUserAuthenticatedAndCartNotEmpty_ShouldReturnCart.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CartControllerIntegrationTest.removeCartItem_WhenUserAuthenticated_ShouldRemoveItem.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CartControllerIntegrationTest.updateCartItem_WhenQuantityIsZero_ShouldRemoveItem.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CartControllerIntegrationTest.updateCartItem_WhenUserAuthenticated_ShouldUpdateQuantity.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CategoryAdminControllerIntegrationTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CategoryServiceIntegrationTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CategoryServiceTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.OrderControllerIntegrationTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.OrderControllerIntegrationTest.placeOrder_WhenStockIsSufficient_ShouldCreateOrderDecreaseStockClearCart.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.OrderServiceIntegrationTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.OrderServiceIntegrationTest.getOrdersForUser_WhenOrdersExist_ShouldReturnOrders.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.OrderServiceIntegrationTest.placeOrder_WhenAddressBelongsToDifferentUser_ShouldThrowSecurityException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.OrderServiceIntegrationTest.placeOrder_WhenStockIsInsufficient_ShouldThrowIllegalStateException.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.OrderServiceIntegrationTest.placeOrder_WhenStockIsSufficient_ShouldCreateOrderDecreaseStockClearCart.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.OrderServiceIntegrationTest.updateOrderStatus_WhenOrderExists_ShouldUpdateStatus.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ReviewControllerIntegrationTest.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/c-and-b-platform&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;project.propVCSSupport.DirectoryMappings&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration name="AddressControllerIntegrationTest.addAddress_WhenUserAuthenticated_ShouldCreateAndReturnAddressDTO" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="c-and-b-platform" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.cb.ecommerce.c_and_b_platform.controller.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.cb.ecommerce.c_and_b_platform.controller" />
+      <option name="MAIN_CLASS_NAME" value="com.cb.ecommerce.c_and_b_platform.controller.AddressControllerIntegrationTest" />
+      <option name="METHOD_NAME" value="addAddress_WhenUserAuthenticated_ShouldCreateAndReturnAddressDTO" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="CartControllerIntegrationTest.removeCartItem_WhenUserAuthenticated_ShouldRemoveItem" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="c-and-b-platform" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.cb.ecommerce.c_and_b_platform.controller.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.cb.ecommerce.c_and_b_platform.controller" />
+      <option name="MAIN_CLASS_NAME" value="com.cb.ecommerce.c_and_b_platform.controller.CartControllerIntegrationTest" />
+      <option name="METHOD_NAME" value="removeCartItem_WhenUserAuthenticated_ShouldRemoveItem" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="CartControllerIntegrationTest.updateCartItem_WhenQuantityIsZero_ShouldRemoveItem" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="c-and-b-platform" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.cb.ecommerce.c_and_b_platform.controller.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.cb.ecommerce.c_and_b_platform.controller" />
+      <option name="MAIN_CLASS_NAME" value="com.cb.ecommerce.c_and_b_platform.controller.CartControllerIntegrationTest" />
+      <option name="METHOD_NAME" value="updateCartItem_WhenQuantityIsZero_ShouldRemoveItem" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="CartControllerIntegrationTest.updateCartItem_WhenUserAuthenticated_ShouldUpdateQuantity" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="c-and-b-platform" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.cb.ecommerce.c_and_b_platform.controller.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.cb.ecommerce.c_and_b_platform.controller" />
+      <option name="MAIN_CLASS_NAME" value="com.cb.ecommerce.c_and_b_platform.controller.CartControllerIntegrationTest" />
+      <option name="METHOD_NAME" value="updateCartItem_WhenUserAuthenticated_ShouldUpdateQuantity" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="OrderControllerIntegrationTest.placeOrder_WhenStockIsSufficient_ShouldCreateOrderDecreaseStockClearCart" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="c-and-b-platform" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.cb.ecommerce.c_and_b_platform.controller.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.cb.ecommerce.c_and_b_platform.controller" />
+      <option name="MAIN_CLASS_NAME" value="com.cb.ecommerce.c_and_b_platform.controller.OrderControllerIntegrationTest" />
+      <option name="METHOD_NAME" value="placeOrder_WhenStockIsSufficient_ShouldCreateOrderDecreaseStockClearCart" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.AddressControllerIntegrationTest.addAddress_WhenUserAuthenticated_ShouldCreateAndReturnAddressDTO" />
+        <item itemvalue="JUnit.OrderControllerIntegrationTest.placeOrder_WhenStockIsSufficient_ShouldCreateOrderDecreaseStockClearCart" />
+        <item itemvalue="JUnit.CartControllerIntegrationTest.removeCartItem_WhenUserAuthenticated_ShouldRemoveItem" />
+        <item itemvalue="JUnit.CartControllerIntegrationTest.updateCartItem_WhenQuantityIsZero_ShouldRemoveItem" />
+        <item itemvalue="JUnit.CartControllerIntegrationTest.updateCartItem_WhenUserAuthenticated_ShouldUpdateQuantity" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5f9d1fdf-b0cf-406b-bd23-03ecf6c827b3" name="Changes" comment="" />
+      <created>1760713533885</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1760713533885</updated>
+    </task>
+    <servers />
+  </component>
+</project>
