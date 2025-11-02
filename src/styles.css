@@ -233,10 +233,6 @@ body{
     cursor: pointer;
   }
   
-  .topnav .search-container button:hover {
-    background:rgb(6, 188, 248);
-  }
-  
   @media screen and (max-width: 600px) {
     .topnav .search-container {
       float: none;
@@ -766,6 +762,12 @@ body{
       
   }
 
+  #products .pro .cart:hover{
+    background-color:rgb(6,188, 248);
+    color: #000000;
+  }
+
+
 #products .pro-container{
     display: flex;
     flex-wrap: wrap;
@@ -886,9 +888,9 @@ body{
   }
 
 .control-btn {
-    background: rgb(118, 118, 118);
-    border: none;
-    border-radius: 50%;
+    background: rgba(173, 219, 250, 0.641);
+    border:#003842 1px solid;
+    border-radius:20px;
     width: 42px;
     height: 42px;
     display: flex;
@@ -2490,8 +2492,8 @@ footer .follow i{
     padding: 40px;
     margin: 40px auto;
     max-width: 1200px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(87, 107, 107, 0.936);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -2523,34 +2525,31 @@ footer .follow i{
     }
 }
 #ban_down{
-    width: 95.4%;
-    height: 300px;
+    width: 97%;
+    height: 250px;
     background-color: rgb(242, 255, 253);
-    margin: 50px auto;
-    padding: 20px;
     border-radius: 7px;
-    box-shadow: 0 4px 8px rgb(24, 15, 5, 0.1);
+    box-shadow: 0 5px 15px rgba(87, 107, 107, 0.936);
     display: flex;
     justify-content: space-between;
-    margin-top: 0px;
-    margin-left: 0px;
-    margin-right: 0px;
     align-items: center;
     flex-direction: column;
     text-align: center;
     gap: 20px;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif ;
+    margin-left:20px;
+    margin-right: 50px;
+    padding: 20px 20px;
  }
  #ban_down h3{
-    text-align: left;
+    text-align: center;
     font-size: 30px;
     color: rgb(24, 15, 5);
     margin-top: 20px;
  }
  #ban_down h1{
-    text-align: left;
+    text-align: center;
     font-size: 40px;
-    color: rgb(24, 15, 5);
+    color:#025d26;
     margin-top: 20px;
  }
  
@@ -2560,17 +2559,741 @@ footer .follow i{
     border: none;
     border-radius: 4px;
     outline: none;
+    margin-top: 30px;
 }
 #ban_down button{
-    font-size: 15px;
-    font-weight: 700;
-    padding: 15px 20px;
-    color:#ffffff;
-    background-color:rgb(0, 111, 149);
-    border-radius: 7px;
-    cursor: pointer;
-    border: none;
-    outline:none;
-    transition: 0.3s ease;
+  margin-left: 20px;
 }
 
+#ban_down button:hover{
+    background-color:rgb(6, 188, 248);
+    color: #000000;
+}
+
+/* =================================================================
+   PRODUCT SLIDER FIX (FINAL ULTIMATE OVERRIDES)
+   This block restores auto-sliding and fixes image visibility, 
+   while maintaining a proper card size (6 cards visible).
+   ================================================================= */
+
+/* 1. Restore Auto-Sliding and Fix Image Visibility on the Container */
+#slider .products {
+    display: flex;
+    overflow: hidden; /* CRITICAL: Keep overflow hidden so JS can control sliding via transform */
+    width: auto; /* Width must be set by the JS style for sliding to work (e.g., width: 300%) */
+    gap: 0px !important; /* Remove gap here, we'll use margin on the card */
+    margin-top: 1px !important;
+    height: 300px;
+}
+
+/* 2. Individual Product Card (.pro) Constraint and Alignment */
+#slider .product-slider .products .pro {
+    /* CRITICAL: Force width to be 1/18th of the total width (which is 300% of the viewport if you have 18 items and display 6) 
+       This makes 6 items visible in 100% of the viewport space. */
+    flex: 0 0 calc(96% / 18) !important;
+    max-width: calc(100% / 18) !important;
+
+    
+    height: 300px !important; 
+    padding: 8px !important; 
+    margin: 0px 5px !important; /* Use margin for spacing between cards, not gap on parent */
+    box-sizing: border-box !important; 
+    
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important; 
+    align-items: center !important;
+    text-align: center !important;
+    
+    background-color: rgba(96, 165, 155, 0.177) !important; 
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.05) !important;
+    border: 1px solid #eee !important;
+    overflow: hidden !important; 
+    position: relative;
+}
+
+/* 3. Product Image Container/Image Itself */
+#slider .product-slider .products .pro a {
+    /* Set max height for the clickable link area containing the image */
+    height: 120px !important; 
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 !important;
+}
+
+#slider .product-slider .products .pro img {
+    height: 220px !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    margin-top: 70px; 
+    border-radius: 25px;
+
+}
+
+/* 4. Text and Details Size inside the slider card (already minimized) */
+#slider .product-slider .products .pro .decs {
+    margin-top: 75px !important;
+    /* flex-grow: 1 !important; 
+    padding: 0 2px !important;
+    width: 100% !important;
+    text-align: center !important; */
+}
+
+#slider .product-slider .products .pro .decs h5 {
+    font-size: 14px !important; 
+    line-height: 1.0 !important;
+    margin-bottom: 5px !important;
+    /* max-height: 2.8em !important; 
+    margin: 2px 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important; */
+}
+
+#slider .product-slider .products .pro .decs h4 {
+    font-size: 16px !important; 
+    font-weight: 700 !important;
+    margin-top: -5px;
+    color:#025d26;
+}
+
+/* 5. Cart Icon Position and Size */
+#slider .product-slider .products .pro a .cart {
+    font-size: 12px !important; 
+    width: 24px !important;
+    height: 30px !important;
+    display: flex !important;
+    margin-left: 170px;
+    margin-top: -40px;
+    color:#025d26;
+    border-width: 20px;
+    border: 2px solid #1b3b20;
+    border-radius: 50% !important;
+    /* line-height: 30px !important;
+    border-radius: 50% !important; 
+    position: absolute !important;
+    bottom: 8px !important; 
+    right: 8px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0 !important; */
+}
+
+#slider .product-slider .products .pro a .cart:hover {
+    background-color: rgb(6, 188, 248) !important;
+    color: #000000 !important;
+}
+
+.center-text button{
+    background-color: #ffddf0;
+    color: #550022;
+    padding: 15px 30px;
+    border:#550022 3px solid;
+    cursor: pointer;
+    font-size: 20px;
+    margin-top: 50px;
+    margin-left: 70px;
+    border-radius: 10px;
+}
+
+.center-text button:hover{
+    background-color:rgb(255, 121, 193);
+    color: #ffddf0;
+}
+
+/* =================================================================
+   DRAGGABLE SLIDER BAR STYLES
+   ================================================================= */
+   .slider-bar-track {
+    position: relative;
+    height: 10px; /* Height of the red track */
+    background-color:rgba(73, 132, 147, 0.345); /* Bright red color for the track */
+    border-radius: 5px;
+    margin-top: 15px; /* Space it out from the carousel */
+    margin-bottom: 10px;
+    width: 95%; /* Make it slightly narrower than the carousel container for better aesthetics */
+    max-width: 100%;
+}
+
+.slider-bar-thumb {
+    position: absolute;
+    top: -16px; /* Centers the thumb vertically on the track */
+    height: 40px; /* Height of the white thumb */
+    width: 40px; /* Width of the white thumb */
+    background-color: rgb(167, 237, 252);
+    border: 3px solid #5688fd;
+    border-radius: 100%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    transition: left 0.5s ease-in-out; /* Smooth transition for auto/manual movement */
+    transform: translateX(-50%); /* Centers the thumb visually */
+    
+    /* CRITICAL: Allows dragging and provides visual feedback */
+    cursor: grab;
+}
+
+.slider-bar-thumb:active {
+    cursor: grabbing;
+}
+
+
+
+
+#slider2 .products {
+    display: flex;
+    overflow: hidden; /* CRITICAL: Keep overflow hidden so JS can control sliding via transform */
+    width: auto; /* Width must be set by the JS style for sliding to work (e.g., width: 300%) */
+    gap: 0px !important; /* Remove gap here, we'll use margin on the card */
+    margin-top: 1px !important;
+    height: 360px;
+}
+
+/* 2. Individual Product Card (.pro) Constraint and Alignment */
+#slider2 .product-slider .products .pro {
+    /* CRITICAL: Force width to be 1/18th of the total width (which is 300% of the viewport if you have 18 items and display 6) 
+       This makes 6 items visible in 100% of the viewport space. */
+    flex: 0 0 calc(96% / 18) !important;
+    max-width: calc(100% / 18) !important;
+
+    border-radius: 20px;
+    height: 350px !important; 
+    padding: 8px !important; 
+    margin: 0px 5px !important; /* Use margin for spacing between cards, not gap on parent */
+    box-sizing: border-box !important; 
+    
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important; 
+    align-items: center !important;
+    text-align: center !important;
+    
+    background-color: rgba(96, 165, 155, 0.177) !important; 
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.05) !important;
+    border: 1px solid #eee !important;
+    overflow: hidden !important; 
+    position: relative;
+}
+
+/* 3. Product Image Container/Image Itself */
+#slider2 .product-slider .products .pro a {
+    /* Set max height for the clickable link area containing the image */
+    height: 120px !important; 
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 !important;
+}
+
+#slider2 .product-slider .products .pro img {
+    height: 220px !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    margin-top: 80px; 
+    border-radius: 25px;
+
+}
+
+/* 4. Text and Details Size inside the slider card (already minimized) */
+#slider2 .product-slider .products .pro .decs {
+    margin-top: 95px !important;
+    /* flex-grow: 1 !important; 
+    padding: 0 2px !important;
+    width: 100% !important;
+    text-align: center !important; */
+}
+
+#slider2 .product-slider .products .pro .decs h5 {
+    font-size: 14px !important; 
+    line-height: 1.0 !important;
+    margin-bottom: 5px !important;
+    /* max-height: 2.8em !important; 
+    margin: 2px 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important; */
+}
+
+#slider2 .product-slider .products .pro .decs h4 {
+    font-size: 16px !important; 
+    font-weight: 700 !important;
+    margin-top: -5px;
+    color:#025d26;
+}
+
+/* 5. Cart Icon Position and Size */
+#slider2 .product-slider .products .pro a .cart {
+    font-size: 12px !important; 
+    width: 24px !important;
+    height: 30px !important;
+    display: flex !important;
+    margin-left: 170px;
+    margin-top: -40px;
+    color:#025d26;
+    border-width: 20px;
+    border: 2px solid #1b3b20;
+    border-radius: 50% !important;
+    /* line-height: 30px !important;
+    border-radius: 50% !important; 
+    position: absolute !important;
+    bottom: 8px !important; 
+    right: 8px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0 !important; */
+}
+
+#slider2 .product-slider .products .pro a .cart:hover {
+    background-color: rgb(6, 188, 248) !important;
+    color: #000000 !important;
+}
+
+
+
+.age-heading {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* Container for horizontal scrolling */
+.age-scroll-container {
+    display: flex;
+    /* overflow-x: auto;  */
+    overflow-y: hidden;
+    padding: 0 50px;
+    gap: 30px;
+    white-space: nowrap;
+
+    /* scroll-behavior: smooth;  */
+
+    overflow-x: scroll;
+    -ms-overflow-style: none;  
+    scrollbar-width: none;  
+    background-color:rgb(242, 255, 253);
+    height: 320px;
+    margin-left: 40px;
+    margin-right: 40px;
+    border-radius: 30px;
+}
+
+/* .age-scroll-container::-webkit-scrollbar {
+    display: none; 
+    margin-bottom: 500px;
+} */
+
+/* Card Link wrapper */
+.age-card-link {
+    text-decoration: none;
+    flex-shrink: 0; /* Prevents cards from shrinking */
+    width: 300px;
+    height: 280px;
+}
+
+/* Individual Age Card */
+.age-card {
+    margin-top: 25px;
+    height: 250px; 
+    border-radius: 30px;
+    padding: 10px 1px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.3s;
+  
+}
+
+.age-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.age-card-image {
+    width: 100%;
+    height: 85%; /* Allocate space for the bear image */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.age-card-image img {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.age-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin: 10px 0 0 0;
+}
+
+/* Custom Scroll Indicator Bar */
+.custom-scroll-indicator {
+    position: relative;
+    width: 1200px; /* Adjust width to look neat under the centered heading */
+    height: 10px;
+    background-color: rgba(73, 132, 147, 0.345);
+    border-radius: 5px;
+    margin: 30px auto 0;
+}
+
+.scroll-thumb {
+    height: 100%;
+    width: 50px; /* Width of the thumb, adjust as needed */
+    background-color: #2ddb27; /* Red color for the thumb */
+    border-radius: 5px;
+    position: relative;
+    left: 0;
+    /* This transition is vital for smooth manual/auto movement (if implemented later) */
+    /* transition: transform 0.5s;  */
+    
+    /* Placeholder circle from the image */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    top: -18px; /* Position thumb slightly above the track */
+    width: 50px;
+    height: 50px;
+    background-color:rgb(167, 237, 252);
+    border: 3px solid #5688fd;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* =================================================================
+   NEW: CREATIVE ADVENTURERS SECTION STYLES
+   ================================================================= */
+   
+   #creative-adventurers {
+    padding: 40px 20px;
+    margin: 30px 30px; /* Aligns with margins of other sections */
+    background-color: #f0f7ff; /* Light blue background for the entire section */
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    width: 1300px;
+    height: 600px;
+}
+
+.creative-content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+/* --- 1. TEXT COLUMN --- */
+.creative-text-col {
+    flex: 1 1 35%;
+    padding: 30px 0;
+}
+
+.creative-logo {
+    width: 80px;
+    height: auto;
+    margin-bottom: 10px;
+    margin-top: -90px;
+}
+
+.creative-text-col h1 {
+    font-size: 50px;
+    line-height: 1.1;
+    color: #00470c;
+    margin-bottom: 15px;
+    font-weight: 700; /* Ensuring your h1 weight is correct */
+}
+
+.creative-text-col p {
+    font-size: 1rem;
+    color: #414863;
+    margin: 5px 0;
+}
+
+.grab-now-btn {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 15px 35px;
+    color: rgb(8, 10, 44);
+    background-color:#6392c896 ;
+    border-radius: 30px;
+    cursor: pointer;
+    border: 2px solid #3747d9;
+    outline: none;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 25px;
+}
+
+.grab-now-btn:hover {
+    background-color:#005effb1;
+    border-color:  #6392c896;
+    transform: scale(1.02);
+}
+
+/* --- 2. PRODUCT CARD COLUMN (The central item) --- */
+.creative-product-col {
+    flex: 0 0 300px; /* Fixed width to make it stand out */
+    background-color:rgba(96, 165, 155, 0.177);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    padding: 15px;
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -150px;
+    margin-right: 120px;
+}
+
+.featured-product-card {
+    width: 100%;
+    text-align: center;
+}
+
+.card-favorite {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #999;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.creative-product-col .product-img {
+    max-width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    margin: 10px 0 15px;
+}
+
+.creative-product-col .product-details h6 {
+    font-size: 1rem;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.creative-product-col .price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #000;
+    margin: 0;
+}
+
+.creative-product-col .discount {
+    text-decoration: line-through;
+    color: #999;
+    font-weight: 400;
+    font-size: 0.9rem;
+    margin-right: 5px;
+}
+
+.creative-product-col .off {
+    color: #e30031;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.creative-product-col .add-to-bag {
+    background-color: #8deae94e;
+    color: #020b41;
+    font-weight: 600;
+    border: 1px solid #090240;
+    padding: 8px 20px;
+    border-radius: 5px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.creative-product-col .add-to-bag:hover {
+    background-color: #0075e3b8;
+    color: rgb(1, 28, 39);
+}
+
+
+/* --- 3. STYLIZED IMAGE COLUMN --- */
+.creative-image-col {
+    flex: 0 0 230px; /* Fixed width for the stylized column */
+    height: 650px;
+    border-radius: 15px;
+    position: relative;
+    /* overflow: hidden; */
+    margin-right: -180px;
+    margin-top: -70px;
+}
+
+.creative-image-col .side-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.creative-image-col img{
+    border-radius: 50px;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .creative-content-wrapper {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+    .creative-text-col,
+    .creative-product-col,
+    .creative-image-col {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+    .creative-text-col {
+        text-align: center;
+    }
+    .creative-logo {
+        margin: 0 auto 10px;
+        display: block;
+    }
+    .creative-image-col {
+        height: 250px;
+    }
+    .creative-image-col .vertical-text {
+        transform: translate(-50%, -50%); /* Remove rotation for mobile */
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+}
+
+.sbut button{
+    background-color: #00c6424f;
+    color: #025d26;
+    border: #025d26 3px solid;
+}
+
+.sbut button:hover{
+    background-color: #03d557cd;
+    color: #02490c;
+    border:#025d26 3px solid;
+}
+
+#coupon-section {
+    padding: 40px 40px;
+    margin-top: 30px;
+    background-color: #e5f5f5;
+    border-radius: 7px;
+    box-shadow: 0 5px 15px rgba(56, 98, 98, 0.1);
+}
+
+#countdown-timer {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+#countdown-timer h2 {
+    font-size: 32px;
+    color: #007bff;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+#timer-display {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.time-box {
+    background-color: #2d3a28;
+    color: #aeeeb7;
+    padding: 15px 25px;
+    border-radius: 5px;
+    min-width: 100px;
+    text-align: center;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.time-box span {
+    display: block;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.time-box p {
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 400;
+}
+
+#coupon-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.coupon-box {
+    flex: 1;
+    min-width: 300px;
+    background-color: #ffffff;
+    border: 2px dashed #007bff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.coupon-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.coupon-box h4 {
+    font-size: 24px;
+    color: #1b3b20;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.coupon-box p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.coupon-code {
+    display: inline-block;
+    background-color: #f8c81d;
+    color: #000000;
+    font-size: 22px;
+    font-weight: 900;
+    padding: 10px 20px;
+    border-radius: 5px;
+    letter-spacing: 2px;
+    cursor: copy;
+}
+
+.coupon-code.copied {
+    background-color: #4CAF50;
+    color: white;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.7);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}

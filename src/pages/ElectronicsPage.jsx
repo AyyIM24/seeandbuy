@@ -5,7 +5,7 @@ import Footer from '../components/Footer';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faStar, faShoppingCart } from '@fortawesome/free-solid-svg-icons';
 
-const ElectronicsPage = () => {
+const ElectronicsPage = ({user, onLogout, onSearch}) => {
     // Logic for Hero Slider
     const heroImages = [
         "/images/Hero/h7.jpg", "/images/Hero/h8.gif", "/images/Hero/h9.gif",
@@ -369,7 +369,7 @@ const ElectronicsPage = () => {
     
     return (
         <div>
-            <Header />
+             <Header user={user} onLogout={onLogout} onSearch={onSearch} />
             {/* <section id="exheader">
                 <div className="w3-sidebar w3-bar-block" style={{display: 'none', zIndex: 5}} id="mySidebar">
                     <button className="w3-bar-item w3-button" style={{border: 'none'}} onClick={() => {}}>x</button>
@@ -466,7 +466,7 @@ const ElectronicsPage = () => {
             <section id="brand-name">
                 <h4 className="text" style={{ fontSize: '30px' }}>Brands To Visit</h4>
                 <div className="brand-img">
-                    <Link to="/samsung"><img src="/images/Box3/1.png" alt="" /></Link>
+                    <Link to="/brand/samsung"><img src="/images/Box3/1.png" alt="" /></Link>
                     <img src="/images/Box3/2.jpg" alt="" />
                     <img src="/images/Box3/3.png" alt="" />
                     <img src="/images/Box3/4.jpg" alt="" />

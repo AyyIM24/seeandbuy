@@ -1,95 +1,83 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom'; // Import useNavigate
+import React, { useState, useEffect, useRef } from 'react'; // Added useEffect/useRef
+import { Link, useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faStar, faShoppingCart } from '@fortawesome/free-solid-svg-icons';
+import { faStar, faShoppingCart, faSpinner } from '@fortawesome/free-solid-svg-icons'; // Added faSpinner
 import ProductSlider from '../components/ProductSlider'; 
 import VideoSlider from '../components/VideoSlider';
+import { addToCart } from '../services/cartService';
+import apiService from '../services/apiService'; // <-- NEW: Import apiService
 
-// The hardcoded arrays are used here to ensure the page renders correctly 
-// but the functional search will rely on the `products` prop from App.js.
-const FEATURED_PRODUCTS = [
-    { id: 'doms-smart-kit', name: 'Doms Smart Kit|Combination of 12 Stationery Items', price: '₹400', image: '/products/Stationery/Doms/1.png', brand: 'Doms', stars: 5 },
-    { id: 'apsara-my-kit', name: 'Apsara My Kit|Contains 18 Stationery Items', price: '₹200', image: '/products/Stationery/Apsara/1.webp', brand: 'Apsara', stars: 5 },
-    { id: 'doms-pencil-box', name: 'Doms Pencil Box Set | Scale | Fancy Eraser', price: '₹80', image: '/products/Stationery/Doms/2.webp', brand: 'Doms', stars: 4 },
-    { id: 'faber-castell-acrylic', name: 'Faber-Castell Student Acrylic 9 ml Set of 24 (Red)', price: '₹300', image: '/products/Stationery/Faber-Castell/1.webp', brand: 'Faber-Castell', stars: 5 },
-    { id: 'black-cargo-pants', name: 'Black Cargo|Soft Best Quality Multiple Pockets', price: '₹800', image: '/products/Clothing/Being Human/1.webp', brand: 'Being Human', stars: 5 },
-    { id: 'h-m-polo-tshirt', name: 'T-Shirt|Green Lining|Best In Polo T-Shirt', price: '₹1,100', image: '/products/Clothing/Addidas/1.webp', brand: 'H&M', stars: 3 },
-    { id: 's24-ultra', name: 'Samsung Galaxy S24 Ultra 5G with Galaxy AI (Titanium Gray)', price: '₹94,000', image: '/products/Electronics/Samsung/1.webp', brand: 'Samsung', stars: 5 },
-    { id: 'macbook-air-2025', name: 'Apple 2025 MacBook Air (13-inch, 256GB) - Midnight', price: '₹93,000', image: '/products/Electronics/Apple/1.webp', brand: 'Apple', stars: 5 },
-    { id: 'philips-one-blade', name: 'Philips One Blade Face Hybrid Trimmer & Shaver For Men', price: '₹1,800', image: '/products/Home Appliences/Phillips/1.webp', brand: 'Phillips', stars: 4 },
-    { id: 'sony-bravia-9', name: 'Sony BRAVIA 9 Series 215 cm (85 inches) 4K Ultra HD', price: '₹5,20,100', image: '/products/Home Appliences/Sony/1.webp', brand: 'Sony', stars: 5 },
-    { id: 'sony-ult-field-3', name: 'Sony New ULT Field 3 with Massive Bass| 24hr Playtime', price: '₹14,000', image: '/products/Home Appliences/Sony/3.webp', brand: 'Sony', stars: 5 },
-    { id: 'home-decore-item-3', name: 'Decorative Item For Your Home|Durable Design And Quality', price: '₹200', image: '/products/Home Decore/3.webp', brand: 'C&B', stars: 5 },
-    { id: 'bone-china-cups', name: 'Set of 6 Cups And Saucers|Best Quality', price: '₹600', image: '/products/Cutlery/Bone China/1.webp', brand: 'Bone China', stars: 4 },
-    { id: 'iphone-16-pro-max', name: 'iPhone 16 Pro Max 256 GB: 5G Black Titanium', price: '₹1,34,000', image: '/products/Electronics/Apple/2.webp', brand: 'Apple', stars: 5 },
-    { id: 'daikin-ac-1ton', name: 'Air Conditioner|2024 Model|1 Ton 4 Star', price: '₹28,000', image: '/products/Home Appliences/Daikin/1.png', brand: 'Daikin', stars: 4 },
-    { id: 'home-decore-item-2', name: 'Decorative Item For Your Home|Durable Design And Quality', price: '₹400', image: '/products/Home Decore/2.webp', brand: 'C&B', stars: 5 },
-    { id: 'rusabl-knife-set', name: 'Set of Knife And Steel Chopping Board', price: '₹200', image: '/products/Cutlery/Rusabl/1.webp', brand: 'Rusabl', stars: 3 },
-    { id: 'samsung-fit-7', name: 'Smart Watch Samsung Fit 7|With Extra Bands', price: '₹21,400', image: '/products/Electronics/Samsung/2.webp', brand: 'Samsung', stars: 5 },
-    { id: 'clothing-h-m-2', name: 'Clothing Item H&M', price: '₹400', image: '/products/Clothing/H&M/1.avif', brand: 'H&M', stars: 5 },
-    { id: 'home-decore-item-1', name: 'Home Decore Item 3', price: '₹400', image: '/products/Home Decore/1.webp', brand: 'C&B', stars: 5 },
-    { id: 'sony-ps5', name: 'Sony PlayStation5 Gaming Console (Slim)', price: '₹54,000', image: '/products/Home Appliences/Sony/2.webp', brand: 'Sony', stars: 5 },
-    { id: 'cutlery-china-2', name: 'Bone China Item 2', price: '₹400', image: '/products/Cutlery/Bone China/2.webp', brand: 'Bone China', stars: 5 },
-    { id: 'clothing-adidas-2', name: 'Adidas Clothing Item', price: '₹400', image: '/products/Clothing/Addidas/2.webp', brand: 'Adidas', stars: 5 },
-    { id: 'home-decore-item-4', name: 'Home Decore Item 4', price: '₹900', image: '/products/Home Decore/4.webp', brand: 'C&B', stars: 4 },
-    { id: 'cutlery-china-3', name: 'Bone China Item 3', price: '₹400', image: '/products/Cutlery/Bone China/3.webp', brand: 'Bone China', stars: 5 },
-    { id: 'apsara-writing-kit-2', name: 'Apsara 250 Writing Kit (Blue/White)', price: '₹250', image: '/products/Stationery/Apsara/2.webp', brand: 'Apsara', stars: 4 },
-    { id: 'boat-storm-infinity', name: 'boAt New Launch Storm Infinity Max, 20 Days Maximum Battery', price: '₹1,400', image: '/products/Electronics/Boat/2.webp', brand: 'Boat', stars: 4 },
-    { id: 'home-decore-item-5', name: 'Home Decore Item 5', price: '₹5,000', image: '/products/Home Decore/5.webp', brand: 'C&B', stars: 3 },
-];
+// --- FIX: Page no longer receives 'products' or 'loading' ---
+const HomePage = ({ user, onLogout, onSearch }) => {
+    const navigate = useNavigate(); 
 
-// --- NEW ARRIVALS DATA ARRAY ---
-const NEW_ARRIVALS = [
-    { id: 'cnb-new-15', name: 'C&B Product 15', price: '₹400', image: '/products/C&B Products/15.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-16', name: 'C&B Product 16', price: '₹400', image: '/products/C&B Products/16.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-11', name: 'C&B Product 11', price: '₹400', image: '/products/C&B Products/11.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-10', name: 'C&B Product 10', price: '₹400', image: '/products/C&B Products/10.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-14', name: 'C&B Product 14', price: '₹400', image: '/products/C&B Products/14.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-13', name: 'C&B Product 13', price: '₹400', image: '/products/C&B Products/13.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-1', name: 'C&B Product 1', price: '₹400', image: '/products/C&B Products/1.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-2', name: 'C&B Product 2', price: '₹400', image: '/products/C&B Products/2.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-3', name: 'C&B Product 3', price: '₹400', image: '/products/C&B Products/3.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-4', name: 'C&B Product 4', price: '₹400', image: '/products/C&B Products/4.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-5', name: 'C&B Product 5', price: '₹400', image: '/products/C&B Products/5.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-9', name: 'C&B Product 9', price: '₹400', image: '/products/C&B Products/9.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-8', name: 'C&B Product 8', price: '₹400', image: '/products/C&B Products/8.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-7', name: 'C&B Product 7', price: '₹400', image: '/products/C&B Products/7.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-6', name: 'C&B Product 6', price: '₹400', image: '/products/C&B Products/6.webp', brand: 'C&B', stars: 5 },
-    { id: 'cnb-new-12', name: 'C&B Product 12', price: '₹400', image: '/products/C&B Products/12.webp', brand: 'C&B', stars: 5 },
-];
+    // --- NEW: Internal state for homepage products ---
+    const [homeProducts, setHomeProducts] = useState({});
+    const [homeLoading, setHomeLoading] = useState(true);
 
+    // --- NEW: useEffect to fetch homepage products ONCE ---
+    useEffect(() => {
+        const fetchHomeProducts = async () => {
+            setHomeLoading(true);
+            try {
+                // Fetch ALL products, no search query
+                const response = await apiService.get('/products');
+                
+                const productArray = Array.isArray(response.data) ? response.data : response.data.content;
 
-// Accept the `products` prop containing the ALL_PRODUCTS object from App.js
-const HomePage = ({ onAddToCart, user, onLogout, products }) => {
-    const navigate = useNavigate(); // Initialize navigation hook
+                const productMap = productArray.reduce((acc, product) => {
+                    acc[product.id] = {
+                        ...product,
+                        // Format data just like App.js did
+                        price: `₹${product.price.toFixed(2)}`,
+                        brand: product.brand ? product.brand.name : 'N/A',
+                        category: product.category ? product.category.name : 'N/A',
+                        stars: 5, // Default stars, you can change this
+                        thumbnailImages: [product.imageUrl, product.imageUrl],
+                        details: [product.description],
+                        relatedProducts: [],
+                    };
+                    return acc;
+                }, {});
 
-    // Logic for the Hero Slider (kept simple for context)
+                setHomeProducts(productMap);
+                setHomeLoading(false);
+            } catch (err) {
+                console.error("Failed to fetch homepage products:", err);
+                setHomeLoading(false);
+            }
+        };
+        
+        fetchHomeProducts();
+    }, []); // Empty dependency array means this runs only once on mount
+
+    // --- (Original hero slider logic is unchanged) ---
     const heroImages = [
         "/images/Hero/h1.png", "/images/Hero/h2.jpg", "/images/Hero/h3.jpg",
         "/images/Hero/h4.png", "/images/Hero/h5.jpg", "/images/Hero/h6.jpg"
     ];
     const [heroIndex, setHeroIndex] = useState(0);
+    const heroSliderIntervalRef = useRef(null); // Use ref for interval
 
     useEffect(() => {
-        const interval = setInterval(() => {
+        heroSliderIntervalRef.current = setInterval(() => {
             setHeroIndex(prevIndex => (prevIndex + 1) % heroImages.length);
         }, 3000);
-        return () => clearInterval(interval);
-    }, [heroImages.length]);
+        return () => clearInterval(heroSliderIntervalRef.current);
+    }, [heroImages.length]); 
 
-    const nextHeroSlide = (e) => {
-        e.preventDefault();
-        setHeroIndex(prevIndex => (prevIndex + 1) % heroImages.length);
+    const resetHeroInterval = () => {
+        clearInterval(heroSliderIntervalRef.current);
+        heroSliderIntervalRef.current = setInterval(() => {
+            setHeroIndex(prevIndex => (prevIndex + 1) % heroImages.length);
+        }, 3000);
     };
-
-    const prevHeroSlide = (e) => {
-        e.preventDefault();
-        setHeroIndex(prevIndex => (prevIndex - 1 + heroImages.length) % heroImages.length);
-    };
-
-    // Images for the product sliders
+    const nextHeroSlide = (e) => { e.preventDefault(); setHeroIndex(p => (p + 1) % heroImages.length); resetHeroInterval(); };
+    const prevHeroSlide = (e) => { e.preventDefault(); setHeroIndex(p => (p - 1 + heroImages.length) % heroImages.length); resetHeroInterval(); };
+    
+    // --- (Original product slider image arrays are unchanged) ---
     const productImages = [
         "/images/Slider/1.avif", "/images/Slider/2.avif", "/images/Slider/3.avif",
         "/images/Slider/4.avif", "/images/Slider/5.avif", "/images/Slider/6.webp",
@@ -115,36 +103,57 @@ const HomePage = ({ onAddToCart, user, onLogout, products }) => {
         return stars;
     };
     
-    // --- NEW SEARCH HANDLER ---
-    const handleProductSearch = (query) => {
-        if (!query || query.trim() === '') return;
-
-        const normalizedQuery = query.trim().toLowerCase();
-        const allProductsArray = Object.values(products);
-
-        // Simple linear search logic: find the first product whose name contains the query
-        const foundProduct = allProductsArray.find(product => 
-            product.name.toLowerCase().includes(normalizedQuery)
-        );
-
-        if (foundProduct) {
-            // Redirect to the single product detail page using its ID
-            navigate(`/product/${foundProduct.id}`);
-        } else {
-            // You might want a better UX here, but for now, we'll log/alert
-            console.log(`No product found for query: ${query}`);
-            alert(`Sorry, no product found matching "${query}".`);
+    // --- (handleAddToCart is unchanged) ---
+    const handleAddToCart = async (productId) => {
+        if (!user) {
+            alert("Please log in to add items to your cart.");
+            navigate('/login');
+            return;
+        }
+        try {
+            await addToCart(productId, 1);
+            alert("Product added to cart!");
+        } catch (err) {
+            console.error("Failed to add to cart:", err);
+            alert("Failed to add product to cart. Please try again.");
         }
     };
 
+    // --- FIX: Use internal 'homeProducts' and 'homeLoading' state ---
+    const productList = Object.values(homeProducts);
+    
+    // --- (Your custom curation logic is unchanged) ---
+    const priorityProductNames = [
+        "Decorative Item For Your Home|Durable Design And Quality", // This will match both items with this name
+        "Home Decore Item 3",
+        "Home Decore Item 4",
+        "Home Decore Item 5"
+    ];
+    let priorityProducts = [];
+    let otherFeaturedProducts = [];
+    
+    productList.forEach(p => {
+        if (priorityProductNames.includes(p.name)) {
+            priorityProducts.push(p);
+        } else if (p.brand !== 'C&B') {
+            otherFeaturedProducts.push(p);
+        }
+    });
+    // This logic ensures 23 "other" products + 5 "priority" products
+    const featuredProducts = [...otherFeaturedProducts.slice(0, 23), ...priorityProducts.slice(0, 5)];
+    const newArrivals = productList
+        .filter(p => p.brand === 'C&B' && !priorityProductNames.includes(p.name))
+        .slice(0, 16);
+    // --- End of curation logic ---
 
     return (
         <div>
-            {/* Inject the search handler into the Header component */}
-            <Header user={user} onLogout={onLogout} onSearch={handleProductSearch} />
+            {/* Header still gets onSearch prop, so it can UPDATE App.js state */}
+            <Header user={user} onLogout={onLogout} onSearch={onSearch} />
 
+            {/* ... (Your hero slider JSX is unchanged) ... */}
             <section id="hero">
-                <div className="header-slider">
+                 <div className="header-slider">
                     <a href="#" className="control_prev" onClick={prevHeroSlide}>&#10094;</a>
                     <a href="#" className="control_next" onClick={nextHeroSlide}>&#10095;</a>
                     <ul>
@@ -165,46 +174,46 @@ const HomePage = ({ onAddToCart, user, onLogout, products }) => {
                 </div>
             </section>
             
+            {/* ... (Your features boxes JSX is unchanged) ... */}
             <section id="features">
                 <div className="fe-box header-box">
                     <div className="box-col">
                         <h6>STATIONERY BRANDS</h6>
                         <div className="brand-grid">
-                            <img src="/images/Box1/1.png" alt="" />
-                            <img src="/images/Box1/2.png" alt="" />
-                            <img src="/images/Box1/3.png" alt="" />
-                            <img src="/images/Box1/4.png" alt="" />
+                        <Link to="/brand/Apsara"><img src="/images/Box1/1.png" alt="Apsara" /></Link>
+                        <Link to="/brand/Doms"><img src="/images/Box1/2.png" alt="Doms" /></Link>
+                        <Link to="/brand/Hauser"><img src="/images/Box1/3.png" alt="Hauser" /></Link>
+                        <Link to="/brand/Faber-Castell"><img src="/images/Box1/4.png" alt="Faber-Castell" /></Link>   
                         </div>
-                        {/* Corrected Link to the Stationery page */}
                         <Link to="/stationary">Shop More</Link>
                     </div>
                     <div className="box-col">
                         <h6>TOYS BRANDS</h6>
                         <div className="brand-grid">
-                            <img src="/images/Box2/1.png" alt="" />
-                            <img src="/images/Box2/2.png" alt="" />
-                            <img src="/images/Box2/3.png" alt="" />
-                            <img src="/images/Box2/4.png" alt="" />
+                            <Link to="/brand/Hot%20Wheels"><img src="/images/Box2/1.png" alt="Hot Wheels" /></Link>
+                            <Link to="/brand/Hamleys"><img src="/images/Box2/2.png" alt="Hamleys" /></Link>
+                            <Link to="/brand/Barbie"><img src="/images/Box2/3.png" alt="Barbie" /></Link>
+                            <Link to="/brand/Disney"><img src="/images/Box2/4.png" alt="Disney" /></Link>
                         </div>
-                        <Link to="#">Shop More</Link>
+                        <Link to="/toys">Shop More</Link>
                     </div>
                     <div className="box-col">
                         <h6>ELECTRONICS BRANDS</h6>
                         <div className="brand-grid">
-                            <Link to="/samsung"><img src="/images/Box3/1.png" alt="" /></Link>
-                            <img src="/images/Box3/2.jpg" alt="" />
-                            <img src="/images/Box3/3.png" alt="" />
-                            <img src="/images/Box3/4.jpg" alt="" />
+                            <Link to="/brand/Samsung"><img src="/images/Box3/1.png" alt="Samsung" /></Link>
+                            <Link to="/brand/Noise"><img src="/images/Box3/2.jpg" alt="Noise" /></Link>
+                            <Link to="/brand/Apple"><img src="/images/Box3/3.png" alt="Apple" /></Link>
+                            <Link to="/brand/boAt"><img src="/images/Box3/4.jpg" alt="boAt" /></Link>
                         </div>
                         <Link to="/electronics">Shop More</Link>
                     </div>
                     <div className="box-col">
                         <h6>APPLIANCES BRANDS</h6>
                         <div className="brand-grid">
-                            <img src="/images/Box4/1.png" alt="" />
-                            <img src="/images/Box4/2.png" alt="" />
-                            <img src="/images/Box4/3.png" alt="" />
-                            <img src="/images/Box4/4.png" alt="" />
+                            <Link to="/brand/Sony"><img src="/images/Box4/1.png" alt="Sony" /></Link>
+                            <Link to="/brand/Daikin"><img src="/images/Box4/2.png" alt="Daikin" /></Link>
+                            <Link to="/brand/Philips"><img src="/images/Box4/3.png" alt="Philips" /></Link>
+                            <Link to="/brand/Haier"><img src="/images/Box4/4.png" alt="Haier" /></Link>   
                         </div>
                         <Link to="#">Shop More</Link>
                     </div>
@@ -251,70 +260,92 @@ const HomePage = ({ onAddToCart, user, onLogout, products }) => {
                 </div>
             </section>
             
+            {/* ... (Your product slider JSX is unchanged) ... */}
             <section id="slider">
                 <h6 style={{fontSize: '15px'}}>Best Seller in Toys</h6>
                 <ProductSlider images={productImages} />
             </section>
             
+            {/* --- FIX: This section now uses 'homeLoading' --- */}
             <section id="products" className="section-p1">
                 <h3 style={{fontSize: '40px'}}>Featured Products</h3>
                 <div className="pro-container">
-                    {/* Dynamic Featured Products List */}
-                    {FEATURED_PRODUCTS.map(product => (
+                    {homeLoading ? (
+                        <div style={{ textAlign: 'center', padding: '100px', fontSize: '24px', width: '100%' }}>
+                            <FontAwesomeIcon icon={faSpinner} spin size="2x" />
+                            <p>Loading Products...</p>
+                        </div>
+                    ) : 
+                    featuredProducts.map(product => (
                         <div className="pro" key={product.id}>
-                            {/* Ensure Product links go to the correct detail page */}
-                            <Link to={`/product/${product.id}`}><img src={product.image} alt={product.name} /></Link>
+                            <Link to={`/product/${product.id}`}><img src={product.imageUrl} alt={product.name} /></Link>
                             <div className="decs">
                                 <span>{product.brand}</span>
                                 <h5>{product.name}</h5>
                                 <div className="star">
-                                    {renderStars(product.stars)}
+                                    {renderStars(product.stars || 5)}
                                 </div>
                                 <h4>{product.price}</h4>
                             </div>
-                            <Link to="#" onClick={(e) => { e.preventDefault(); onAddToCart(product); }}><FontAwesomeIcon icon={faShoppingCart} className='cart' /></Link>
+                            <Link to="#" onClick={(e) => { e.preventDefault(); handleAddToCart(product.id); }}>
+                                <FontAwesomeIcon icon={faShoppingCart} className='cart' />
+                            </Link>
                         </div>
                     ))}
+                    {!homeLoading && featuredProducts.length === 0 && (
+                        <p>No featured products found.</p>
+                    )}
                 </div>
             </section>
 
+            {/* ... (Your banner/video sections are unchanged) ... */}
             <section id="banner" className="section-m1" style={{backgroundImage: 'url("/images/Extras/2.png")'}}>
                 <h3>Exclusive Sale</h3>
                 <h3 style={{fontSize: '40px'}}>Up To <span>70% Off</span> On Books</h3>
                 <button className="normal">Explore More</button>
             </section>
-
             <VideoSlider />
 
+            {/* --- FIX: This section now uses 'homeLoading' --- */}
             <section id="products" className="section-p1">
                 <h3 style={{fontSize: '35px'}}>New Arrivals</h3>
                 <h3 style={{fontSize: '20px'}}>C&B Products</h3>
                 <div className="pro-container">
-                    {/* Dynamic New Arrivals/C&B Products List */}
-                    {NEW_ARRIVALS.map(product => (
+                    {homeLoading ? (
+                         <div style={{ textAlign: 'center', padding: '100px', fontSize: '24px', width: '100%' }}>
+                            <FontAwesomeIcon icon={faSpinner} spin size="2x" />
+                        </div>
+                    ) :
+                    newArrivals.map(product => (
                         <div className="pro" key={product.id}>
-                            {/* Ensure Product links go to the correct detail page */}
-                            <Link to={`/product/${product.id}`}><img src={product.image} alt={product.name} /></Link>
+                            <Link to={`/product/${product.id}`}><img src={product.imageUrl} alt={product.name} /></Link>
                             <div className="decs">
                                 <span>{product.brand}</span>
                                 <h5>{product.name}</h5>
                                 <div className="star">
-                                    {renderStars(product.stars)}
+                                    {renderStars(product.stars || 5)}
                                 </div>
                                 <h4>{product.price}</h4>
                             </div>
-                            <Link to="#" onClick={(e) => { e.preventDefault(); onAddToCart(product); }}><FontAwesomeIcon icon={faShoppingCart} className='cart' /></Link>
+                            <Link to="#" onClick={(e) => { e.preventDefault(); handleAddToCart(product.id); }}>
+                                <FontAwesomeIcon icon={faShoppingCart} className='cart' />
+                            </Link>
                         </div>
                     ))}
+                    {!homeLoading && newArrivals.length === 0 && (
+                        <p>No C&B products found.</p>
+                    )}
                 </div>
             </section>
             
+            {/* ... (Rest of your page is unchanged) ... */}
             <section id="sm-banner" className="section-p1">
                 <div className="banner-box" style={{backgroundImage: 'url("/images/Extras/5.jpg")'}}>
                     <h2 style={{fontSize: '15px'}}>Crazy Deals</h2>
                     <h3 style={{fontSize: '25px'}}>Buy 1 Get 1 Free</h3>
                     <span>On C&B Products</span>
-                    <button className="white">Learn More</button>
+                    <button className="white">Learn More.
+</button>
                 </div>
                 <div className="banner-box banner-box2" style={{backgroundImage: 'url("/images/Extras/6.webp")'}}>
                     <h3 style={{fontSize: '25px'}}>Upcoming Season</h3>
@@ -322,8 +353,6 @@ const HomePage = ({ onAddToCart, user, onLogout, products }) => {
                     <button className="white">Collection</button>
                 </div>
             </section>
-            
-            
             <section id="slider2">
                 <h6 style={{fontSize: '15px'}}>Best Seller in Umbrella</h6>
                 <ProductSlider images={umbrellaImages} />
@@ -334,3 +363,4 @@ const HomePage = ({ onAddToCart, user, onLogout, products }) => {
 };
 
 export default HomePage;
+

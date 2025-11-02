@@ -2,10 +2,10 @@ import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
-const AboutUsPage = () => {
+const AboutUsPage = ({user, onLogout, onSearch}) => {
     return (
         <div className="about-us-container">
-            <Header />
+             <Header user={user} onLogout={onLogout} onSearch={onSearch} />
             <section id="card">
                 <div className="aboutus">
                     <h1>#Know_Us</h1>
@@ -13,7 +13,7 @@ const AboutUsPage = () => {
                 </div>
             </section>
             <section id="about-us" className="section-p1">
-                <img src="images/Extras/C.jpeg" alt="C&B work space" />
+                <img src="images/Extras/C&BWorkspace.jpeg" alt="C&B work space" />
                 <div>
                     <h3>About Us</h3>
                     <h5>

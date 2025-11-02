@@ -3,186 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faStar, faShoppingCart, faSearch, faUserCircle, faUser, faSignOutAlt, faClipboardList, faTachometerAlt } from '@fortawesome/free-solid-svg-icons';
 
-// --- Reusable Component: Header (from your Header.jsx) ---
-const Header = ({ user, onLogout, onSearch }) => {
-    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-    const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
-    const [searchQuery, setSearchQuery] = useState(''); 
-    const isAdmin = user?.username === 'admin';
-
-    const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
-    const toggleProfileDropdown = () => setIsProfileDropdownOpen(!isProfileDropdownOpen);
-
-    const handleLogoutClick = () => {
-        if (onLogout) onLogout();
-        setIsProfileDropdownOpen(false);
-    };
-    
-    const handleSearchSubmit = (e) => {
-        e.preventDefault();
-        if (onSearch && searchQuery.trim() !== '') {
-            onSearch(searchQuery);
-        }
-        setSearchQuery(''); 
-    };
-
-    const filterFunction = (event) => {
-        const filter = event.target.value.toUpperCase();
-        const div = document.getElementById("myDropdown");
-        if (!div) return;
-        const a = div.getElementsByTagName("a");
-        for (let i = 0; i < a.length; i++) {
-            const txtValue = a[i].textContent || a[i].innerText;
-            if (txtValue.toUpperCase().indexOf(filter) > -1) {
-                a[i].style.display = "";
-            } else {
-                a[i].style.display = "none";
-            }
-        }
-    };
-
-    return (
-
-        <div style={{ position: 'fixed', top: 0, zIndex: 1001, backgroundColor: 'white',width: '100%' }}>
-            <section id="header">
-                <Link to="/"><img src="/images/Extras/LOGO FINAL.png" className="logo" alt="E-Commerce Store Logo" /></Link>
-                <div className="dropdown">
-                    <button onClick={toggleDropdown} className="dropbtn">All</button>
-                    <div id="myDropdown" className={`dropdown-content ${isDropdownOpen ? 'show' : ''}`}>
-                        <input type="text" placeholder="Search.." id="myInput" onKeyUp={filterFunction} />
-                        <Link to="/stationary" onClick={() => setIsDropdownOpen(false)}>Stationery</Link>
-                        <Link to="#" onClick={() => setIsDropdownOpen(false)}>Toys</Link>
-                        <Link to="/electronics" onClick={() => setIsDropdownOpen(false)}>Electronics</Link>
-                        <Link to="#" onClick={() => setIsDropdownOpen(false)}>Clothing</Link>
-                        <Link to="#" onClick={() => setIsDropdownOpen(false)}>Home Appliances</Link>
-                        <Link to="#" onClick={() => setIsDropdownOpen(false)}>C&B Products</Link>
-                        <Link to="#" onClick={() => setIsDropdownOpen(false)}>Home Decore</Link>
-                        <Link to="#" onClick={() => setIsDropdownOpen(false)}>Tools And Accesories</Link>
-                        <Link to="/aboutus" onClick={() => setIsDropdownOpen(false)}>About Us</Link>
-                        <Link to="#" onClick={() => setIsDropdownOpen(false)}>Blog</Link>
-                        <Link to="/contact" onClick={() => setIsDropdownOpen(false)}>Contact</Link>
-                        <Link to="#" onClick={() => setIsDropdownOpen(false)}>Support</Link>
-                    </div>
-                </div>
-                <div className="topnav">
-                    <div className="search-container">
-                        <form onSubmit={handleSearchSubmit}>
-                            <input 
-                                type="text" 
-                                placeholder="Search.." 
-                                name="search" 
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                            />
-                            <button type="submit"><FontAwesomeIcon icon={faSearch} /></button>
-                        </form>
-                    </div>
-                </div>
-                <div>
-                    <ul id="navbar">
-                        <li><Link className="active" to="/">HOME</Link></li>
-                        {!user && <li><Link to="/login">LOGIN</Link></li>}
-                        {!user && <li><Link to="/register">REGISTER</Link></li>}
-                        <li><Link to="/contact">CONTACT</Link></li>
-                        <li><Link to="/cart"><FontAwesomeIcon icon={faShoppingCart} /></Link></li>
-                        {user && (
-                            <li className="profile-dropdown-container">
-                                <span className="profile-icon" onClick={toggleProfileDropdown}>
-                                    <FontAwesomeIcon icon={faUserCircle} size="2x" />
-                                </span>
-                                {isProfileDropdownOpen && (
-                                    <div className="profile-dropdown-menu">
-                                        <div className="profile-header"><span>Hello, {user.username}</span></div>
-                                        {isAdmin && (
-                                            <Link to="/admin-dashboard" onClick={() => setIsProfileDropdownOpen(false)}>
-                                                <FontAwesomeIcon icon={faTachometerAlt} className="mr-2" /> Admin Dashboard
-                                            </Link>
-                                        )}
-                                        <Link to="/your-account" onClick={() => setIsProfileDropdownOpen(false)}>
-                                            <FontAwesomeIcon icon={faUser} className="mr-2" /> Your Account
-                                        </Link>
-                                        <Link to="/your-orders" onClick={() => setIsProfileDropdownOpen(false)}>
-                                            <FontAwesomeIcon icon={faClipboardList} className="mr-2" /> Your Orders
-                                        </Link>
-                                        <Link to="/cart" onClick={() => setIsProfileDropdownOpen(false)}>
-                                            <FontAwesomeIcon icon={faShoppingCart} className="mr-2" /> Your Cart
-                                        </Link>
-                                        <Link to="/customer-service" onClick={() => setIsProfileDropdownOpen(false)}>
-                                            <FontAwesomeIcon icon={faUser} className="mr-2" /> Customer Service
-                                        </Link>
-                                        <div className="dropdown-divider"></div>
-                                        <Link to="#" onClick={handleLogoutClick}>
-                                            <FontAwesomeIcon icon={faSignOutAlt} className="mr-2" /> Sign Out
-                                        </Link>
-                                    </div>
-                                )}
-                            </li>
-                        )}
-                    </ul>
-                </div>
-            </section>
-            <section id="exheader">
-                <div className="w3-container"></div>
-                <div>
-                    <ul id="menu">
-                        <li><Link to="#">TODAY'S DEAL</Link></li>
-                        <li><Link to="#">SEASON SPECIAL</Link></li>
-                        <li><Link to="#">GIFTS</Link></li>
-                        <li><Link to="#">BLOG</Link></li>
-                        <li><Link to="/aboutus">ABOUT</Link></li>
-                    </ul>
-                </div>
-            </section>
-        </div>
-    );
-};
-
-// --- Reusable Component: Footer (from your Footer.jsx) ---
-const Footer = () => {
-    return (
-        <footer className="section-p1">
-            <div className="col">
-                <img src="/images/Extras/LOGO FINAL.png" className="logo" alt="" />
-                <h4 style={{fontSize: '20px'}}><u>Contact</u></h4>
-                <p><strong>Address:</strong> 83-b/54/Kavery Adhyapak Vinoba bhave Nagar Kurla(W) Mumbai-70</p>
-                <p><strong>Phone:</strong> +91 9320153664 / +91 7738993187</p>
-                <p><strong>Hours:</strong> 24hrs, Mon-Sun</p>
-                <div className="follow">
-                    <h4 style={{fontSize: '20px'}}><u>Follow Us</u></h4>
-                    <div className="icon">
-                        <i className="fab fa-facebook-f"></i> <i className="fab fa-twitter"></i> <i className="fab fa-instagram"></i>
-                        <i className="fab fa-youtube"></i> <i className="fab fa-pinterest-p"></i>
-                    </div>
-                </div>
-            </div>
-            <div className="col">
-                <h4 style={{fontSize: '20px'}}><u>About</u></h4>
-                <Link to="#">About Us</Link> <Link to="#">Delivery Information</Link> <Link to="#">Privacy Policy</Link>
-                <Link to="#">Terms & Conditions</Link> <Link to="#">Contact Us</Link>
-            </div>
-            <div className="col">
-                <h4 style={{fontSize: '20px'}}><u>My Account</u></h4>
-                <Link to="/login">Sign In</Link> <Link to="/cart">View Cart</Link> <Link to="/your-wishlist">My Wishlist</Link>
-                <Link to="/your-orders">Track My Order</Link> <Link to="/customer-service">Help</Link>
-            </div>
-            <div className="class install">
-                <h4 style={{fontSize: '20px'}}><u>Install App</u></h4>
-                <p>From App Store Or Google Play</p>
-                <div className="row">
-                    <img src="/images/Extras/8.jpg" alt="" />
-                    <img src="/images/Extras/play-store.gif" alt="" />
-                </div>
-                <p>Secured Payment Gateways</p>
-                <img src="/images/Extras/R.jpeg" alt="" />
-                <img src="/images/Extras/Untitled design.png" alt="" />
-                <img src="/images/Extras/Untitled design (1).png" alt="" />
-            </div>
-            <div className="copyright">
-                <p>© 2025,C&B.com,Inc. or its affiliates</p>
-            </div>
-        </footer>
-    );
-};
+// --- ADDED IMPORTS ---
+// We now import your shared Header and Footer
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 
 // --- Reusable Component: ProductSlider (from your ProductSlider.jsx) ---
 const ProductSlider = ({ images }) => {
@@ -384,8 +208,12 @@ const StationeryPage = ({ onAddToCart, user, onLogout }) => {
     
     // --- MAIN RENDER METHOD ---
     return (
-        <div style={{width: '100%', overflowX: 'hidden'}}>
-            <Header />
+        <div >
+            
+            {/* --- THIS IS THE FIX --- */}
+            {/* We now call the imported Header and pass it the props */}
+            <Header user={user} onLogout={onLogout} />
+
             <main>
                 <section id="hero">
                     <div className="header-slider">
@@ -396,7 +224,7 @@ const StationeryPage = ({ onAddToCart, user, onLogout }) => {
                                 key={index}
                                 style={{ 
                                     display: index === heroIndex ? 'block' : 'none',
-                                    marginTop: '140px',
+                                    marginTop: '50px',
                                     width: '100%',
                                     height: '700px',
                                     objectFit: 'cover'
@@ -535,6 +363,8 @@ const StationeryPage = ({ onAddToCart, user, onLogout }) => {
                     </div>
                 </section>
             </main>
+            
+            {/* This now correctly uses the imported Footer component */}
             <Footer />
         </div>
     );
