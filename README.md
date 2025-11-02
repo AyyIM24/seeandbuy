@@ -12,6 +12,10 @@ MEMBERS:
 4.AYYAN IQBAL MUQADAM
 <br>
 
+<p align="center">
+  <img src="httpsYour_Path_To_The_Logo.png" alt="C&B E-Commerce Logo" width="200"/>
+</p>
+
 ![Java](https://img.shields.io/badge/Java-17-DB0000?style=for-the-badge&logo=java&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
