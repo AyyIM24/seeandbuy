@@ -99,13 +99,27 @@ const BrandPage = ({user, onLogout, onSearch, products, loading}) => {
                         <img src="/products/toys/barbie/banner.webp" alt="Samsung Banner" />
                     </div>
                 )}
-                {/* You can add more 'else if' blocks here for other brand banners */}
-                {/* --- END OF FIX --- */}
+                {decodedBrandName.toLowerCase() === 'hot wheels' && (
+                    <div className="header-img">
+                        <img src="/products/toys/hotwheels/banner.jpg" alt="Samsung Banner" />
+                    </div>
+                )}
+                {decodedBrandName.toLowerCase() === 'hamleys' && (
+                    <div className="header-img">
+                        <img src="/products/toys/hamleys/banner.jpg" alt="Samsung Banner" />
+                    </div>
+                )}
+                {decodedBrandName.toLowerCase() === 'apple' && (
+                    <div className="header-img">
+                        <img src="/products/electronics/apple/banner.webp" alt="Samsung Banner" />
+                    </div>
+                )}
+               
 
                 
                 <section id="products" className="section-p1">
                     {/* --- DYNAMIC TITLE --- */}
-                    <h3 style={{ fontSize: '40px', textTransform: 'capitalize' }}>{decodedBrandName} Products</h3>
+                    <h3 style={{ fontSize: '40px', textTransform: 'capitalize',marginTop:"50px" }}>{decodedBrandName} Products</h3>
                     
                     {loading && (
                         <div style={{ textAlign: 'center', padding: '100px', fontSize: '24px' }}>
